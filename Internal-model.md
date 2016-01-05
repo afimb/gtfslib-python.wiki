@@ -1,0 +1,65 @@
+## Introduction
+
+The internal model used, GTFS', is close to GTFS but simplified / normalized / expanded for ease of use.
+
+## Calendar
+ 
+A calendar is a simple list of calendar dates. There is no date range, day of the week and positive/negative exceptions anymore. This simplify greatly the following queries:
+
+* List of calendars active a given day or a set of days (`SELECT ... WHERE calendar_dates.date = ?`)
+* List of calendars active before/after a given date or an interval (`SELECT ... WHERE calendar_dates.date <= ?`)
+* Computing the number of days a calendar is active (`SELECT calendar.id, COUNT(calendar_dates.*) ...`)
+* Computing the union of days a set of calendars is active (`SELECT DISTINCT calendar_dates.date ...`)
+
+TODO diagram
+
+## Name change
+
+A few fields have their name changed:
+
+* `stop.parent_station` has been renamed to `stop.parent_station_id`, for consistency with other objects, and because it conflict with the `parent_station` field that now refers to the linked parent station object.
+
+All other fields and class/table names are identical to GTFS.
+
+## Optional fields
+
+### Simple fields with default values
+
+All optional fields with a default value are set to the default value if missing. Below the list:
+
+* `stop.wheelchair_boarding`
+* `trip.wheelchair_accessible`
+* `trip.bikes_allowed`
+* `route.agency` (TODO)
+
+This allow for simpler queries, the caller not having to check for missing values.
+
+### Interpolated stop times
+
+All missing stop times are interpolated based on the distance between stops. Interpolated stop times have the field `interpolated` set to True.
+
+This allow for simpler processing of trip times, a stop time always have a stop time set (except first arrival and last departure). For example to query for all departures in a given hour range: `... WHERE stop_times.departure_time >= ? AND stop_times.departure_time <= ?`.
+
+## First arrival, last departure
+
+The first arrival time and last departure time of each trip are set to NULL (None).
+
+This allows simpler queries for all departures from a stop (`... WHERE stop_times.departure_time IS NOT NULL`). The same for all arrivals to a stop.
+
+## Distances in meters
+
+All missing travelled distances (`stop_times.shape_dist_traveled`, `shape.shape_dist_traveled`) are computed if missing, and all (including existing distances) are converted to meters. If no shapes are available, distance is simply the straight-line distance between stops.
+
+This allow for simpler queries based on distance (`... WHERE stb.shape_dist_traveled - sta.shape_dist_traveled > ?`) or speed (`... WHERE (stb.shape_dist_traveled - sta.shape_dist_traveled) / (stb.departure_time - sta.departure_time) > ?`).
+
+## Consecutive stop_sequence
+
+All `stop_times.stop_sequence` are re-numbered from 0 using a consecutive index.
+
+This allow for simpler queries for hops; for example all hops between two stops (`... WHERE sta.stop_sequence = stb.stop_sequence + 1`) or the number of stops between two stop_times (`... stb.stop_sequence - sta.stop_sequence`)
+
+## Expansion of frequencies
+
+All frequencies are expanded to normal trips, and marked as such with a flag (TODO - which flag?). The exact_times flag is backported to the trip. Initial frequencies are not present anymore.
+
+## TODO
