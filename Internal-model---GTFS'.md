@@ -4,14 +4,16 @@ The internal model used, GTFS', is close to GTFS but simplified / normalized / e
 
 ## Calendar
  
-A calendar is a simple list of calendar dates. There is no date range, day of the week and positive/negative exceptions anymore. This simplify greatly the following queries:
+A calendar is a simple list of calendar dates. There is no date range, day of the week and positive/negative exceptions anymore.
+
+![Calendar model diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/calendar.png)
+
+This simplify greatly the following queries:
 
 * List of calendars active a given day or a set of days (`SELECT ... WHERE calendar_dates.date = ?`)
 * List of calendars active before/after a given date or an interval (`SELECT ... WHERE calendar_dates.date <= ?`)
 * Computing the number of days a calendar is active (`SELECT calendar.id, COUNT(calendar_dates.*) ...`)
 * Computing the union of days a set of calendars is active (`SELECT DISTINCT calendar_dates.date ...`)
-
-TODO diagram
 
 ## Name change
 
@@ -38,6 +40,8 @@ This allow for simpler queries, the caller not having to check for missing value
 
 All missing stop times are interpolated based on the distance between stops. Interpolated stop times have the field `interpolated` set to True.
 
+![Stop times diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/stop_times.png)
+
 This allow for simpler processing of trip times, a stop time always have a stop time set (except first arrival and last departure). For example to query for all departures in a given hour range: `... WHERE stop_times.departure_time >= ? AND stop_times.departure_time <= ?`.
 
 ## First arrival, last departure
@@ -50,6 +54,8 @@ This allows simpler queries for all departures from a stop (`... WHERE stop_time
 
 All missing travelled distances (`stop_times.shape_dist_traveled`, `shape.shape_dist_traveled`) are computed if missing, and all (including existing distances) are converted to meters. If no shapes are available, distance is simply the straight-line distance between stops.
 
+![Distance diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/shapes.png)
+
 This allow for simpler queries based on distance (`... WHERE stb.shape_dist_traveled - sta.shape_dist_traveled > ?`) or speed (`... WHERE (stb.shape_dist_traveled - sta.shape_dist_traveled) / (stb.departure_time - sta.departure_time) > ?`).
 
 ## Consecutive stop_sequence
@@ -61,5 +67,7 @@ This allow for simpler queries for hops; for example all hops between two stops 
 ## Expansion of frequencies
 
 All frequencies are expanded to normal trips, and marked as such with a flag (TODO - which flag?). The exact_times flag is backported to the trip. Initial frequencies are not present anymore.
+
+![Frequencies diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/frequencies.png)
 
 ## TODO
