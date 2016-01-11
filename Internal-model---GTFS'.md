@@ -23,20 +23,18 @@ A few fields have their name changed:
 
 All other fields and class/table names are identical to GTFS.
 
-## Optional fields
+## Optional fields with default values
 
-### Simple fields with default values
-
-All optional fields with a default value are set to the default value if missing. Below the list:
+All optional fields with a default value are initialized to the default value if non defined. Below the list:
 
 * `stop.wheelchair_boarding`
 * `trip.wheelchair_accessible`
 * `trip.bikes_allowed`
-* `route.agency` (TODO)
+* `route.agency` (in case a single agency exists - TODO)
 
 This allow for simpler queries, the caller not having to check for missing values.
 
-### Interpolated stop times
+## Interpolated stop times
 
 All missing stop times are interpolated based on the distance between stops. Interpolated stop times have the field `interpolated` set to True.
 
@@ -48,7 +46,7 @@ This allow for simpler processing of trip times, a stop time always have a stop 
 
 The first arrival time and last departure time of each trip are set to NULL (None).
 
-This allows simpler queries for all departures from a stop (`... WHERE stop_times.departure_time IS NOT NULL`). The same for all arrivals to a stop.
+This allows simpler queries, for example all departures from a stop only need to select non-null departure times (`... WHERE stop_times.departure_time IS NOT NULL`), this will make sure the last stop times from each trip are not included in the result. The same for all arrivals to a stop (as first stop time should not be included).
 
 ## Distances in meters
 
@@ -60,14 +58,12 @@ This allow for simpler queries based on distance (`... WHERE stb.shape_dist_trav
 
 ## Consecutive stop_sequence
 
-All `stop_times.stop_sequence` are re-numbered from 0 using a consecutive index.
+All `stop_times.stop_sequence` are re-numbered from 0 using a consecutive index (0, 1, 2, 3...). The number of stop times for a trip is always equals to the last stop sequence + 1.
 
-This allow for simpler queries for hops; for example all hops between two stops (`... WHERE sta.stop_sequence = stb.stop_sequence + 1`) or the number of stops between two stop_times (`... stb.stop_sequence - sta.stop_sequence`)
+This allow for simpler queries for hops. For example all hops between two stops (`... WHERE sta.stop_sequence = stb.stop_sequence + 1`) or the number of stops between two stop_times (`... stb.stop_sequence - sta.stop_sequence`). Another example is selecting trip hop count (`SELECT trip.trip_id, MAX(stop_times.stop_sequence)+1 ...`), altough the latter can also be done using a simple SQL `COUNT()`.
 
 ## Expansion of frequencies
 
 All frequencies are expanded to normal trips, and marked as such with a flag (TODO - which flag?). The exact_times flag is backported to the trip. Initial frequencies are not present anymore.
 
 ![Frequencies diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/frequencies.png)
-
-## TODO
