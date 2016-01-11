@@ -5,5 +5,5 @@ An open source library in python for reading GTFS files and computing various st
 Documentation available:
 
 * [[Architecture overview|Architecture]]
-* [[API usage tutorial|API-usage-tutorial]]
 * [[GTFS': the internal model|Internal-model---GTFS']]
+* [[API usage tutorial|API-usage-tutorial]]
