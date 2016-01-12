@@ -96,4 +96,9 @@ TODO
 
 ## Debugging SQL queries
 
-TODO
+To debug the SQL statements that are performed in the back, set `sql_logging=True` in the DAO constructor:
+
+```python
+dao = Dao(..., sql_logging=True)
+```
+It's a bit verbose, but it can be helpful to trace down performance issues (notably when objects are being loaded and by how many queries). See the chapter on eager loading (pre-fetching) for more information.
