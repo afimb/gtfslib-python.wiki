@@ -47,12 +47,11 @@ for stop in dao.stops():
 	print(stop.stop_name)
 ```
 
-The list of access functions is:
+For each type of object (Feed, Agency, Route, Stop, Calendar, CalendarDate, Trip, StopTime), there are two accessor functions:
+* to get a unique object given it's ID (example: `agency(id, feed_id='')`)
+* to get a list of objects, with optional filters (example: `routes()`)
 
-* `feed(feed_id)` - Get a feed given a feed ID
-* `feeds()` - List all feeds
-
-TODO - complete this list.
+On top of that, you can also access _hops_, which are consecutive pairs of stop times from a same trip. See relevant section for more information.
 
 ## Filtering data
 
@@ -61,6 +60,26 @@ Each object list can be filtered, returning only objects corresponding to some c
 ```python
 gares = dao.stops(fltr=Stop.stop_name.ilike("%gare%"))
 ```
+
+Some accessors also accepts filters on joined tables. The following example will list trips of BUS routes only:
+
+```python
+trips = dao.trips(route_fltr=(Route.type == Route.TYPE_BUS))
+```
+
+For filtering on date, please use the following syntax:
+
+```python
+import datetime
+# You can use standard python date object
+some_date = datetime.date(year, month, day)
+calendars = dao.calendars(fltr=func.date(CalendarDate.date) == some_date)
+# You can also use a CalendarDate:
+other_date = CalendarDate.ymd(year, month, day)
+calendars = dao.calendars(fltr=func.date(CalendarDate.date) == other_date.as_date())
+```
+
+Please see [SQLAlchemy common operator functions](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#common-filter-operators) for more information on the available operators and functions.
 
 ## Linked objects and pre-fetching
 
