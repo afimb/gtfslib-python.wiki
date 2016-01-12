@@ -92,7 +92,49 @@ for trip in dao.trips(batch_size=1000):
 
 ## Complex queries
 
-TODO
+If the standard query function are not enough, you can always directly use the SQLAlchemy ORM layer by getting the associated session with the `session()` DAO method. You can then perform more complex custom queries using the full power of the SQLAlchemy syntax.
+
+Here an example that count the number of trips for each date on a given date interval:
+
+```python
+session = dao.session()
+from_date = CalendarDate.ymd(2016, 01, 22)
+to_date = CalendarDate.ymd(2016, 02, 22)
+for date, trip_count in dao.session() \
+           .query(CalendarDate.date, func.count(Trip.trip_id)) \
+           .join(Calendar).join(Trip) \
+           .filter((func.date(CalendarDate.date) >= from_date.date) & (func.date(CalendarDate.date) <= to_date.date)) \
+           .group_by(CalendarDate.date) \
+           .order_by(CalendarDate.date) \
+           .all():
+    print("%s : %d trips" % (date, trip_count))
+```
+This is equivalent, but a bit clearer, to the following SQL query:
+
+```sql
+SELECT calendar_dates.date AS calendar_dates_date, 
+       COUNT(trips.trip_id) AS count_1
+FROM calendar_dates 
+  JOIN calendar ON calendar.feed_id = calendar_dates.feed_id AND calendar.service_id = calendar_dates.service_id
+  JOIN trips ON calendar.feed_id = trips.feed_id AND calendar.service_id = trips.service_id
+WHERE date(calendar_dates.date) >= '2016-01-22' 
+  AND date(calendar_dates.date) <= '2016-02-22'
+GROUP BY calendar_dates.date
+ORDER BY calendar_dates.date;
+```
+
+Of course one can always use python to do the grouping (`group by`) and summation (`count()`). Below the exact same example, with only standard DAO access function. It first select all calendar dates in the given range, then for each it aggregates the trips count of the date calendar.
+
+```python
+from _collections import defaultdict
+date_count = defaultdict(lambda: 0)
+for date in dao.calendar_dates(fltr=(func.date(CalendarDate.date) >= from_date.date) & (func.date(CalendarDate.date) <= to_date.date), prefetch_trips=True):
+    date_count[date.date] += len(date.calendar.trips) 
+for date, count in date_count.items():
+    print("%s : %d trips" % (date, count))
+```
+
+Please see the [SQLAlchemy query tutorial](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#querying) for more information on querying.
 
 ## Debugging SQL queries
 
