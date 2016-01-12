@@ -30,7 +30,7 @@ All optional fields with a default value are initialized to the default value if
 * `stop.wheelchair_boarding`
 * `trip.wheelchair_accessible`
 * `trip.bikes_allowed`
-* `route.agency` (in case a single agency exists - TODO)
+* `route.agency` (in case a single agency exists)
 
 This allow for simpler queries, the caller not having to check for missing values.
 
