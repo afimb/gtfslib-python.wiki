@@ -6,6 +6,8 @@ The internal model used, GTFS', is close to GTFS but simplified / normalized / e
  
 A calendar is a simple list of calendar dates. There is no date range, day of the week and positive/negative exceptions anymore.
 
+We also force calendars to exists if they are defined in calendars OR calendar_dates (in the GTFS model the calendars table is optional, calendar_dates can be defined only).
+
 ![Calendar model diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/calendar.png)
 
 This simplify greatly the following queries:
@@ -27,9 +29,11 @@ All other fields and class/table names are identical to GTFS.
 
 All optional fields with a default value are initialized to the default value if non defined. Below the list:
 
+* `stop.location_type`
 * `stop.wheelchair_boarding`
 * `trip.wheelchair_accessible`
 * `trip.bikes_allowed`
+* `agency.agency_id` (in case a single agency exists)
 * `route.agency` (in case a single agency exists)
 
 This allow for simpler queries, the caller not having to check for missing values.
