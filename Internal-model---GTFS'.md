@@ -68,6 +68,8 @@ This allow for simpler queries for hops. For example all hops between two stops 
 
 ## Expansion of frequencies
 
-All frequencies are expanded to normal trips, and marked as such with a flag (TODO - which flag?). The exact_times flag is backported to the trip. Initial frequencies are not present anymore.
+All frequencies are expanded to normal trips, and flagged as such with the boolean `frequency_generated`. The `exact_times` flag is backported to the trip ("standard" trips having `exact_times=1`, that is exactly scheduled). Both the initial frequencies and trips are deleted.
+
+The ID for frequency-expanded trips is constructed by appending the trip departure time to the original trip ID, such as `trip42@8:30:00`, `trip42@8:40:00`, etc... This assume frequency-expanded trips **do not overlap** for the same original trip. (Note: this should be true according to the GTFS specifications, but may be wrong if two frequency rows associated to the same trip overlaps.)
 
 ![Frequencies diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/frequencies.png)
