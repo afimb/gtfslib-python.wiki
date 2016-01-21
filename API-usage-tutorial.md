@@ -58,14 +58,51 @@ On top of that, you can also access _hops_, which are consecutive pairs of stop 
 Each object list can be filtered, returning only objects corresponding to some criteria, for example:
 
 ```python
+# Will return all stops from all feeds containing "gare" in their name.
 gares = dao.stops(fltr=Stop.stop_name.ilike("%gare%"))
 ```
 
-Some accessors also accepts filters on joined tables. The following example will list trips of BUS routes only:
+Some methods also accepts filters on joined tables:
 
 ```python
+# Will return all trips for routes of type BUS (3)
 trips = dao.trips(route_fltr=(Route.type == Route.TYPE_BUS))
 ```
+
+You can also combine expressions with the `&` (logical and) and `|` (logical or) operators:
+
+```python
+from gtfslib.utils import gtfstime
+stop42 = dao.stop('S42')
+# Will return all departures from stop42 between 14:00 and 16:00
+departures = dao.stoptimes(fltr=(StopTime.stop == stop42) \
+                              & (StopTime.departure_time >= gtfstime(14, 0)) \
+                              & (StopTime.departure_time <= gtfstime(16, 0)))
+```
+
+Another syntax is using the `or_` and `and_` functions (they both accept variable list of parameters or list / generators as arguments):
+
+```python
+from sqlalchemy.sql.expression import and_, or_
+# Will return all stations with name in the following list
+STOP_NAMES = [ 'Ouarzazate', 'Tataouine' ]
+stops = dao.stops(fltr=and_(or_(Stop.stop_name == name for name in STOP_NAMES),
+                            Stop.location_type == Stop.TYPE_STATION))
+```
+
+If two filters are defined, by default this imply a logical `and` with them:
+
+```python
+# Will return all wheelchair-accessible departures from stop42, any day
+stoptimes = dao.stoptimes(fltr=(StopTime.stop == stop42),
+                          trip_fltr=(Trip.wheelchair_accessible == Trip.WHEELCHAIR_YES))
+```
+
+Please see [SQLAlchemy common operator functions](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#common-filter-operators) for more information on the available operators and functions.
+
+## Filtering dates
+
+By default, all calendar filters will apply on calendar_dates directly, not calendar, as there is not data on calendars to filter on.
 
 For filtering on date, please use the following syntax:
 
@@ -78,8 +115,6 @@ calendars = dao.calendars(fltr=func.date(CalendarDate.date) == some_date)
 other_date = CalendarDate.ymd(year, month, day)
 calendars = dao.calendars(fltr=func.date(CalendarDate.date) == other_date.as_date())
 ```
-
-Please see [SQLAlchemy common operator functions](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#common-filter-operators) for more information on the available operators and functions.
 
 ## Linked objects and pre-fetching
 
@@ -117,8 +152,8 @@ Here an example that count the number of trips for each date on a given date int
 
 ```python
 session = dao.session()
-from_date = CalendarDate.ymd(2016, 01, 22)
-to_date = CalendarDate.ymd(2016, 02, 22)
+from_date = CalendarDate.ymd(2016, 1, 22)
+to_date = CalendarDate.ymd(2016, 2, 22)
 for date, trip_count in dao.session() \
            .query(CalendarDate.date, func.count(Trip.trip_id)) \
            .join(Calendar).join(Trip) \
