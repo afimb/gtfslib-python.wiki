@@ -73,3 +73,36 @@ All frequencies are expanded to normal trips, and flagged as such with the boole
 The ID for frequency-expanded trips is constructed by appending the trip departure time to the original trip ID, such as `trip42@8:30:00`, `trip42@8:40:00`, etc... This assume frequency-expanded trips **do not overlap** for the same original trip. (Note: this should be true according to the GTFS specifications, but may be wrong if two frequency rows associated to the same trip overlaps.)
 
 ![Frequencies diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/frequencies.png)
+
+## Proposal: expansion of transfers
+
+In GTFS, a transfer that is defined for a station will apply, if not redefined, to all the station stops. A proposal to GTFS' is to expand any station transfer to sub-stops, if a transfer is not already redefined for the stops.
+
+Goal: to provide for the API user an easy access of transfers between stops w/o having to check for transfers between stations. The check/load sequence can be rather complex (stop to stop, stop to station, station to stop, station to station...)
+
+For example let's assume we have station A with stops A1 and A2, and station B with stops B1 and B2, and the following transfers:
+
+```
+from   to   type
+A      B    0
+A1     B1   3
+B      A    1
+B1     A    3
+```
+
+The transfer expansion process would expand to the following:
+
+```
+from   to   type   source
+A      B    0      Original
+A1     B1   3      Original
+A1     B2   0      Expanded
+A2     B1   0      Expanded
+A2     B2   0      Expanded
+B      A    1      Original
+B1     A    3      Original
+B1     A1   3      Expanded
+B1     A2   3      Expanded
+B2     A1   1      Expanded
+B2     A2   1      Expanded
+```
