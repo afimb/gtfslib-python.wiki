@@ -17,6 +17,10 @@ This simplify greatly the following queries:
 * Computing the number of days a calendar is active (`SELECT calendar.id, COUNT(calendar_dates.*) ...`)
 * Computing the union of days a set of calendars is active (`SELECT DISTINCT calendar_dates.date ...`)
 
+## Shape normalization
+
+A new `Shape` class is introduced for normalizing the trip->shape relationship. Shape points are using the `ShapePoint` class. The table `shapes` is used for storing normalized `Shape` entities, a new `shape_pts` table is used for storing `ShapePoint` entities.
+
 ## Name change
 
 A few fields have their name changed:
@@ -54,7 +58,7 @@ This allows simpler queries, for example all departures from a stop only need to
 
 ## Distances in meters
 
-All missing travelled distances (`stop_times.shape_dist_traveled`, `shape.shape_dist_traveled`) are computed if missing, and all (including existing distances) are converted to meters. If no shapes are available, distance is simply the straight-line distance between stops.
+All missing traveled distances (`stop_times.shape_dist_traveled`, `shape.shape_dist_traveled`) are computed if missing, and all (including existing distances) are converted to meters. If no shapes are available, distance is simply the straight-line distance between stops.
 
 ![Distance diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/shapes.png)
 
