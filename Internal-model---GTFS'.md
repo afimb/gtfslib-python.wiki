@@ -21,6 +21,10 @@ This simplify greatly the following queries:
 
 A new `Shape` class is introduced for normalizing the trip->shape relationship. Shape points are using the `ShapePoint` class. The table `shapes` is used for storing normalized `Shape` entities, a new `shape_pts` table is used for storing `ShapePoint` entities.
 
+## Zone normalization
+
+A new `Zone` class is introduced for normalizing the stop-fare rule relationship. This class does not contains any fields except the feed and zone ID.
+
 ## Name change
 
 A few fields have their name changed:
