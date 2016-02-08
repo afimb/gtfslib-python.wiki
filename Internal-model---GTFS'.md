@@ -17,14 +17,6 @@ This simplify greatly the following queries:
 * Computing the number of days a calendar is active (`SELECT calendar.id, COUNT(calendar_dates.*) ...`)
 * Computing the union of days a set of calendars is active (`SELECT DISTINCT calendar_dates.date ...`)
 
-## Shape normalization
-
-A new `Shape` class is introduced for normalizing the trip->shape relationship. Shape points are using the `ShapePoint` class. The table `shapes` is used for storing normalized `Shape` entities, a new `shape_pts` table is used for storing `ShapePoint` entities.
-
-## Zone normalization
-
-A new `Zone` class is introduced for normalizing the stop-fare rule relationship. This class does not contains any fields except the feed and zone ID.
-
 ## Name change
 
 A few fields have their name changed:
@@ -32,6 +24,10 @@ A few fields have their name changed:
 * `stop.parent_station` has been renamed to `stop.parent_station_id`, for consistency with other objects, and because it conflict with the `parent_station` field that now refers to the linked parent station object.
 
 All other fields and class/table names are identical to GTFS.
+
+## Zone normalization
+
+A new `Zone` class is introduced for normalizing the stop-fare rule relationship. This class does not contains any fields except the feed and zone ID. The associated table is called `zones`.
 
 ## Optional fields with default values
 
@@ -60,6 +56,10 @@ The first arrival time and last departure time of each trip are set to NULL (Non
 
 This allows simpler queries, for example all departures from a stop only need to select non-null departure times (`... WHERE stop_times.departure_time IS NOT NULL`), this will make sure the last stop times from each trip are not included in the result. The same for all arrivals to a stop (as first stop time should not be included).
 
+## Shape normalization
+
+A new `Shape` class is introduced for normalizing the trip->shape relationship. Shape points are using the `ShapePoint` class. The table `shapes` is used for storing normalized `Shape` entities, a new `shape_pts` table is used for storing `ShapePoint` entities. `ShapePoint::shape_pt_sequence` are re-numbered using a consecutive index starting from 0 (same concept than `StopTime::stop_sequence`). Shape distances are converted to meters and computed if missing (see below).
+
 ## Distances in meters
 
 All missing traveled distances (`stop_times.shape_dist_traveled`, `shape.shape_dist_traveled`) are computed if missing, and all (including existing distances) are converted to meters. If no shapes are available, distance is simply the straight-line distance between stops.
@@ -67,6 +67,12 @@ All missing traveled distances (`stop_times.shape_dist_traveled`, `shape.shape_d
 ![Distance diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/shapes.png)
 
 This allow for simpler queries based on distance (`... WHERE stb.shape_dist_traveled - sta.shape_dist_traveled > ?`) or speed (`... WHERE (stb.shape_dist_traveled - sta.shape_dist_traveled) / (stb.departure_time - sta.departure_time) > ?`).
+
+Please note that while `shape.shape_dist_traveled` is always starting at 0.0, there is **no guarantee** that `stop_times.shape_dist_traveled` will start at 0.0 for any given trip (a trip can start at any point alongside a shape). If shapes are missing for a trip, `stop_times.shape_dist_traveled` will start at 0.0; but it's safer to never make that assumption. If you want to compute the traveled distance since the start of the trip, substract the offset for the first stoptime:
+
+```python
+distance = stop_time.shape_dist_traveled - stop_time.trip.stop_times[0].shape_dist_traveled
+```
 
 ## Consecutive stop_sequence
 
