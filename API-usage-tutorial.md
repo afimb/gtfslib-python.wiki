@@ -90,7 +90,7 @@ stops = dao.stops(fltr=and_(or_(Stop.stop_name == name for name in STOP_NAMES),
                             Stop.location_type == Stop.TYPE_STATION))
 ```
 
-You can also use the `&` and `|` logical operator:
+You can also use the `&` and `|` logical operator with filters from different tables:
 
 ```python
 # Will return all wheelchair-accessible departures from stop42, any day
