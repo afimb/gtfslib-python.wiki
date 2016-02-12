@@ -47,11 +47,11 @@ for stop in dao.stops():
 	print(stop.stop_name)
 ```
 
-For each following types: Feed, Agency, Route, Stop, Calendar, CalendarDate, Trip, Shape, FareAttribute; there are two accessor functions:
+For each following types: Feed, Agency, Route, Stop, Calendar, Trip, Shape, FareAttribute; there are two accessor functions:
 * to get a unique object given it's ID (example: `agency(id, feed_id='')`)
 * to get a list of objects, with optional filters (example: `routes()`)
 
-For the following 3 types: ShapePoint, StopTime and FareRule; only list of objects are implemented (the primary key of those objects are composed by several fields and are a bit convoluted, there is probably no point in fetching them from their primary key).
+For the following 4 types: ShapePoint, StopTime, CalendarDate and FareRule; only list of objects are implemented (the primary key of those objects are composed by several fields, there is probably no point in fetching them from their primary key).
 
 On top of that, you can also access _hops_, which are consecutive pairs of stop times from a same trip. See relevant section for more information.
 
