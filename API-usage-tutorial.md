@@ -62,7 +62,7 @@ Each object list can be filtered, returning only objects corresponding to some c
 gares = dao.stops(fltr=Stop.stop_name.ilike("%gare%"))
 ```
 
-Some methods also accepts filters on joined tables. Jointure are automatically added when necessary.
+Some methods also accepts filters on joined tables. Table joints are automatically added when necessary.
 
 ```python
 # Will return all trips for routes of type BUS (3)
