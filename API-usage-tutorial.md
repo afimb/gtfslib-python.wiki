@@ -62,11 +62,11 @@ Each object list can be filtered, returning only objects corresponding to some c
 gares = dao.stops(fltr=Stop.stop_name.ilike("%gare%"))
 ```
 
-Some methods also accepts filters on joined tables:
+Some methods also accepts filters on joined tables. Jointure are automatically added when necessary.
 
 ```python
 # Will return all trips for routes of type BUS (3)
-trips = dao.trips(route_fltr=(Route.type == Route.TYPE_BUS))
+trips = dao.trips(fltr=Route.type == Route.TYPE_BUS)
 ```
 
 You can also combine expressions with the `&` (logical and) and `|` (logical or) operators:
@@ -90,12 +90,12 @@ stops = dao.stops(fltr=and_(or_(Stop.stop_name == name for name in STOP_NAMES),
                             Stop.location_type == Stop.TYPE_STATION))
 ```
 
-If two filters are defined, by default this imply a logical `and` with them:
+You can also use the `&` and `|` logical operator:
 
 ```python
 # Will return all wheelchair-accessible departures from stop42, any day
-stoptimes = dao.stoptimes(fltr=(StopTime.stop == stop42),
-                          trip_fltr=(Trip.wheelchair_accessible == Trip.WHEELCHAIR_YES))
+stoptimes = dao.stoptimes(fltr=(StopTime.stop == stop42) &
+                               (Trip.wheelchair_accessible == Trip.WHEELCHAIR_YES))
 ```
 
 Please see [SQLAlchemy common operator functions](http://docs.sqlalchemy.org/en/latest/orm/tutorial.html#common-filter-operators) for more information on the available operators and functions.
@@ -137,12 +137,14 @@ for route in dao.routes(..., prefetch_trips=True):
 
 ## Batching
 
-For processing a large quantity of data, you can batch them (available only for stops, trips and stoptimes). The following will transparently issue a new SELECT every 1000 trips:
+For processing a large quantity of data, you can batch them (available only for stops and trips). The following will transparently issue a new SELECT every 1000 trips:
 
 ```python
 for trip in dao.trips(batch_size=1000):
 	... do something with trip ...
 ```
+
+Internally, batching is implemented by 2 selects: first loading all the IDs with filtering, then loading a batch of elements at a time (1k by default) from an ID list.
 
 ## Complex queries
 
@@ -182,7 +184,8 @@ Of course one can always use python to do the grouping (`group by`) and summatio
 ```python
 from _collections import defaultdict
 date_count = defaultdict(lambda: 0)
-for date in dao.calendar_dates(fltr=(func.date(CalendarDate.date) >= from_date.date) & (func.date(CalendarDate.date) <= to_date.date), prefetch_trips=True):
+for date in dao.calendar_dates(fltr=(func.date(CalendarDate.date) >= from_date.date) &
+                                    (func.date(CalendarDate.date) <= to_date.date), prefetch_trips=True):
     date_count[date.date] += len(date.calendar.trips) 
 for date, count in date_count.items():
     print("%s : %d trips" % (date, count))
