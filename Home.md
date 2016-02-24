@@ -7,3 +7,4 @@ Documentation available:
 * [[Architecture overview|Architecture]]
 * [[GTFS': the internal model|Internal-model---GTFS']]
 * [[API usage tutorial|API-usage-tutorial]]
+* [[Stop clustering|Stop-clustering]]
