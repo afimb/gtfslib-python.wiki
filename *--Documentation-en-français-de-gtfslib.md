@@ -47,5 +47,7 @@ De même pour git, le cas échéant.
 # Utilisation
 L'utilisation est décrite [dans le README](https://github.com/afimb/gtfslib-python/blob/master/README.md) et [plus en détail dans le wiki](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial) .
 
-
+# Contribuer
+Cette librairie est open source, les contributions sont les bienvenues, que ce soit pour faire remonter [des problèmes ou des propositions](https://github.com/afimb/gtfslib-python/issues), ou [des corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
+N'hésitez pas à nous contacter pour toute question.
 
