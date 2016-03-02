@@ -24,22 +24,18 @@ La librairie peut être installée sur tout environnement où Python fonctionne 
 Sous windows ou linux, il existe des programmes permettant d'utiliser git avec une interface graphique, comme https://git-scm.com/download/win .
 * Pour cloner le code, si on n'a pas d'accès SSH, on peut faire ` git clone https://github.com/afimb/gtfslib-python.git ` au lieu de  ` git clone git@github.com:afimb/gtfslib-python.git `
 
-* Ensuite pour mettre à jour, 
+* Ensuite pour mettre à jour, `git pull . `
+puis `pip install . --upgrade`
 
-'''
-git pull . 
-pip install . --upgrade
-'''
+* en cas de problème de droits sous linux, essayez d'ajouter `sudo -H` avant la commande.
 
-* en cas de problème de droits sous linux, essayez d'ajouter 'sudo -H' avant la commande.
-
-* Comme recommandé sur l'aide gtfslib, ça peut valoir la peine (notamment si plusieurs versions de python sont installées sur votre machine) d'utiliser python avec virtualenv.
+* Comme recommandé sur l'aide gtfslib, ça peut valoir la peine (notamment si plusieurs versions de python sont installées sur votre machine) d'utiliser python avec `virtualenv`.
 Cf. http://sametmax.com/les-environnement-virtuels-python-virtualenv-et-virtualenvwrapper/ pour des explications.
 
 * Pour installer la librairie python, il faut commencer par installer pip. Le plus simple est [de télécharger get-pip.py](https://pip.pypa.io/en/stable/installing/#installing-with-get-pip-py) 
 
 * Si votre machine est derrière un proxy, il faut adapter les commandes:
-python get-pip.py --proxy="[user:passwd@]proxy.server:port"
+`python get-pip.py --proxy="[user:passwd@]proxy.server:port"`
 De même pour git, le cas échéant.
 
 # Utilisation
