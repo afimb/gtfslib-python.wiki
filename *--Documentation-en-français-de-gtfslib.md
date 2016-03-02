@@ -13,12 +13,12 @@ L’AFIMB souhaite favoriser l’émergence d’une communauté d’acteurs cont
 # Vue d'ensemble
 
 La solution s’appuie sur la base [sqlite](https://www.sqlite.org/) (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql ;
-- la fonction première est celle de chargement de données GTFS en base, qui fait correspondre les données des fichiers GTFS vers [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
-- des fonctions d'accès aux données via des objets métier alignés sur le modèle GTFS' fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
-- des programmes de calcul d'indicateurs utilisant les fonctions d'accès aux données pour fournir tout type de traitement, par exemple la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. ; de nouveaux programmes peuvent être développés en utilisant le mécanisme de plug-in, sur la base des plugs-ins existants, soit à ce jour
-- [x] Test du caractère urbain ou non-urbain d'une ligne de transport, sur la base des règles définies dans le [décret n° 2015-1610 du 8 décembre 2015](http://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031589954), qui implique le calcul de l'espacement moyen des arrêts et de la variation de fréquence de passage entre heures creuses et heures de pointe
-- [x] Calcul de la fréquence de passages à un arrêt ou à un [regroupement d'arrêts](https://github.com/afimb/gtfslib-python/wiki/Stop-clustering)
-- [x] Calcul du nombre de courses par jour, pour une ligne
+1. la fonction première est celle de chargement de données GTFS en base, qui fait correspondre les données des fichiers GTFS vers [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
+2. des fonctions d'accès aux données via des objets métier alignés sur le modèle GTFS' fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
+3. des programmes de calcul d'indicateurs utilisant les fonctions d'accès aux données pour fournir tout type de traitement, par exemple la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. ; de nouveaux programmes peuvent être développés en utilisant le mécanisme de plug-in, sur la base des plugs-ins existants, soit à ce jour
+  1. Test du caractère urbain ou non-urbain d'une ligne de transport, sur la base des règles définies dans le [décret n° 2015-1610 du 8 décembre 2015](http://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031589954), qui implique le calcul de l'espacement moyen des arrêts et de la variation de fréquence de passage entre heures creuses et heures de pointe
+  2. Calcul de la fréquence de passages à un arrêt ou à un [regroupement d'arrêts](https://github.com/afimb/gtfslib-python/wiki/Stop-clustering)
+  3. Calcul du nombre de courses par jour, pour une ligne
 
 L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture).
 
