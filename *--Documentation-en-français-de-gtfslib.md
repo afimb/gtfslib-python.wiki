@@ -12,6 +12,10 @@ L’AFIMB souhaite favoriser l’émergence d’une communauté d’acteurs cont
 
 # Vue d'ensemble
 
+La solution s’appuie sur la base sqlite (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql ;
+- la fonction première est celle de chargement de données GTFS en base, qui fait correspondre les données des fichiers GTFS vers [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
+- des fonctions fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
+L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture).
 
 # Installation
 Le guide d'installation est dans le README.
