@@ -22,13 +22,7 @@ L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb
 Les instructions d'installation sont [dans le README](https://github.com/afimb/gtfslib-python/blob/master/README.md).
 La librairie peut être installée sur tout environnement où Python fonctionne (linux, mac, windows).
 Sous windows ou linux, il existe des programmes permettant d'utiliser git avec une interface graphique, comme https://git-scm.com/download/win .
-* Pour cloner le code, si on n'a pas d'accès SSH, on peut faire
-
-$ git clone https://github.com/afimb/gtfslib-python.git
-
-au lieu de 
-
-$ git clone git@github.com:afimb/gtfslib-python.git
+* Pour cloner le code, si on n'a pas d'accès SSH, on peut faire ` git clone https://github.com/afimb/gtfslib-python.git ` au lieu de  ` git clone git@github.com:afimb/gtfslib-python.git `
 
 * Ensuite pour mettre à jour, 
 
