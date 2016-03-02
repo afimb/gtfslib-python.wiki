@@ -15,11 +15,39 @@ L’AFIMB souhaite favoriser l’émergence d’une communauté d’acteurs cont
 La solution s’appuie sur la base sqlite (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql ;
 - la fonction première est celle de chargement de données GTFS en base, qui fait correspondre les données des fichiers GTFS vers [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
 - des fonctions fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
+
 L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture).
 
 # Installation
-Le guide d'installation est dans le README.
+Les instructions d'installation sont [dans le README](https://github.com/afimb/gtfslib-python/blob/master/README.md).
 La librairie peut être installée sur tout environnement où Python fonctionne (linux, mac, windows).
+Concernant le proxy, j'ai pu faire fonctionner gtfslib depuis mon PC sous windows qui est le sur le réseau Cerema derrière un proxy.
+Sous windows il y a un programme https://git-scm.com/download/win (qui existe d'ailleurs aussi sous linux), et qui marche bien, mais j'ai vu dans ton log que tu étais sous linux.
+* Pour cloner le code, si on n'a pas d'accès SSH, on peut faire
+
+git clone https://github.com/afimb/gtfslib-python.git
+au lieu de 
+git clone git@github.com:afimb/gtfslib-python.git
+
+
+
+ça devrait marcher?
+
+* Ensuite pour mettre à jour, 
+
+'''git pull . 
+pip install . --upgrade'''
+
+* en cas de problème de droits sous linux, essayez d'ajouter 'sudo -H' avant la commande
+
+* Comme recommandé sur l'aide gtfslib, ça peut valoir la peine (notamment si plusieurs versions de python sont installées sur votre machine) d'utiliser python avec virtualenv.
+Cf. http://sametmax.com/les-environnement-virtuels-python-virtualenv-et-virtualenvwrapper/ pour des explications
+
+* Pour installer la librairie python, il faut commencer par installer pip. Le plus simple est [de télécharger get-pip.py](https://pip.pypa.io/en/stable/installing/#installing-with-get-pip-py) 
+
+* Si votre machine est derrière un proxy, il faut adapter les commandes:
+python get-pip.py --proxy="[user:passwd@]proxy.server:port"
+De même pour git, le cas échéant.
 
 # Utilisation
 
