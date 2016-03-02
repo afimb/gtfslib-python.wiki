@@ -1,7 +1,7 @@
 # Introduction
 Gtfslib est une bibliothèque permettant de lire et traiter des données d'offre planifiée de transport public au format GTFS, notamment pour calculer des indicateurs.
 
-[L'AFIMB](http://www.developpement-durable.gouv.fr/-Agence-francaise-pour-l-) est maitre d’oeuvre de la politique de l’état en matière d’ouverture des données de transport, [inscrite dans la loi](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=JORFARTI000030978647&cidTexte=LEGITEXT000030981713&categorieLien=id) depuis août 2015, et souhaite accompagner le mouvement d’ouverture des données de Transport Collectif qui va s’accélérer dans les mois qui viennent.
+[L'AFIMB](http://www.developpement-durable.gouv.fr/Reutilisation-des-donnees.html) est maitre d’oeuvre de la politique de l’état en matière d’ouverture des données de transport, [inscrite dans la loi](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=JORFARTI000030978647&cidTexte=LEGITEXT000030981713&categorieLien=id) depuis août 2015, et souhaite accompagner le mouvement d’ouverture des données de Transport Collectif qui va s’accélérer dans les mois qui viennent.
 
 Le format de publication de données de TC le plus utilisé pour l’open data est [le format GTFS](http://www.normes-donnees-tc.org/format-dechange/donnees-theoriques/gtfs-correspondance-avec-neptune-et-autres-normes/).
 Le langage le plus répandu parmi les acteurs réalisant des études de transport et d’analyse territoriale (qui sont les utilisateurs visés en priorité) est sans doute [le langage Python](https://www.python.org/).
@@ -12,9 +12,13 @@ L’AFIMB souhaite favoriser l’émergence d’une communauté d’acteurs cont
 
 # Vue d'ensemble
 
-La solution s’appuie sur la base sqlite (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql ;
+La solution s’appuie sur la base [sqlite](https://www.sqlite.org/) (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql ;
 - la fonction première est celle de chargement de données GTFS en base, qui fait correspondre les données des fichiers GTFS vers [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
-- des fonctions fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
+- des fonctions d'accès aux données via des objets métier alignés sur le modèle GTFS' fournissant la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. seront développées.
+- des programmes de calcul d'indicateurs utilisant les fonctions d'accès aux données pour fournir tout type de traitement, par exemple la liste des calendriers valides pour un jour donné, la longueur d’un itinéraire, le nombre de passages à un arrêt un jour donné, l’amplitude horaire à un arrêt un jour donné, etc. ; de nouveaux programmes peuvent être développés en utilisant le mécanisme de plug-in, sur la base des plugs-ins existants, soit à ce jour
+-- Test du caractère urbain ou non-urbain d'une ligne de transport, sur la base des règles définies dans le [décret n° 2015-1610 du 8 décembre 2015](http://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031589954), qui implique le calcul de l'espacement moyen des arrêts et de la variation de fréquence de passage entre heures creuses et heures de pointe
+--
+--
 
 L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture).
 
