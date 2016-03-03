@@ -47,7 +47,24 @@ De même pour git, le cas échéant.
 # Utilisation
 L'utilisation est décrite [dans le README](https://github.com/afimb/gtfslib-python/blob/master/README.md) et [plus en détail dans le wiki](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial) .
 
+Une fois installée, la librairie peut être utilisée soit via l'API python, soit en ligne de commande (chargement de données, "plug-ins" de calculs d'indicateurs.
+La première chose à faire est de récupérer des données GTFS,
+par exemple dans [la liste maintenue par l'annuaire PASSIM du CEREMA](http://petitpois.passim.info/poi/search?q=gtfs), puis de les charger en base.
+```
+$ gtfsdbloader test.sqlite load=data/tatro.zip id='tatro'
+```
+Tu peux ensuite aller dans python et tester l'API https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial
+Tu peux aussi tester le code qui implémente la règle pour vérifier si une ligne est urbaine ou interurbaine ; il a été récrit sous forme de "plug-in" qui permettrait d'ajouter d'autres programmes de calculs d'indicateurs.
+Pour avoir la liste des plugins
+On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ces données. La commande `gtfsrun -l` affiche la liste des plug-ins disponibles.
+- Le plug-in DemoPlugin est juste un exemple qui montre le principe:
+`gtfsrun test.sqlite DemoPlugin --printtrips`
 
+- Pour tester si les données correspondent à de l'urbain ou de l'interurbain selon le décret de décembre 2015
+`gtfsrun test.sqlite Decret_2015_1610`
+
+- Pour afficher le nombre de courses dans une journée, par itinéraire, pour un jour donné:
+`gtfsrun db.sqlite TripsPerDay --filter="(CalendarDate.date>='2013-12-19')" --byroute`
 
 # Contribuer
 Cette librairie est open source, les contributions sont les bienvenues, que ce soit pour faire remonter [des problèmes ou des propositions](https://github.com/afimb/gtfslib-python/issues), ou [des corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
