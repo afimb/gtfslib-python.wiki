@@ -8,3 +8,6 @@ The most commonly used language for transport and territorial analyses studies (
 With the goal of fostering a community of transport data reusers and open source tools contributors in mind, the AFIMB awarded in december 2015 a contract for the provision of an open source python library which would ease GTFS data reuse for producing indicators and analysing the Public Transport offer. The library should be designed so as to be extensible by third parties.
 
 The contract has been awarded to [MECATRAN](www.mecatran.com) and the developement is supervised by CEREMA (http://www.territoires-ville.cerema.fr/information-multimodale-r213.html). The first version of the library has been published in March 2016 under [GPLV3 license](https://github.com/afimb/gtfslib-python/blob/master/LICENSE).
+
+This library is open source, so contributions are welcome, wether it be for signalling [bug or any issues](https://github.com/afimb/gtfslib-python/issues), or [proposing corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
+Please contact us for any [basic](https://github.com/PatGendre/) ou [more technical](https://github.com/laurentg/) questions.
