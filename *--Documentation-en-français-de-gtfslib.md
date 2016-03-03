@@ -54,7 +54,7 @@ La première chose à faire est de récupérer des données GTFS,
 par exemple dans [la liste maintenue par l'annuaire PASSIM du CEREMA](http://petitpois.passim.info/poi/search?q=gtfs), puis de les charger en base.
 ```
 $ gtfsdbloader -h
-$ gtfsdbloader test.sqlite load=data/tatro.zip id='tatro'
+$ gtfsdbloader test.sqlite --load=data/tatro.zip --id='tatro'
 ```
 
 ### plug-in
