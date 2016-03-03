@@ -68,7 +68,7 @@ All missing traveled distances (`stop_times.shape_dist_traveled`, `shape.shape_d
 
 This allow for simpler queries based on distance (`... WHERE stb.shape_dist_traveled - sta.shape_dist_traveled > ?`) or speed (`... WHERE (stb.shape_dist_traveled - sta.shape_dist_traveled) / (stb.departure_time - sta.departure_time) > ?`).
 
-Please note that while `shape.shape_dist_traveled` is always starting at 0.0, there is **no guarantee** that `stop_times.shape_dist_traveled` will start at 0.0 for any given trip (a trip can start at any point alongside a shape). If shapes are missing for a trip, `stop_times.shape_dist_traveled` will start at 0.0; but it's safer to never make that assumption. If you want to compute the traveled distance since the start of the trip, substract the offset for the first stoptime:
+Please note that while `shape.shape_dist_traveled` is always starting at 0.0, there is **no guarantee** that `stop_times.shape_dist_traveled` will start at 0.0 for any given trip (a trip can start at any point alongside a shape). If shapes are missing for a trip, `stop_times.shape_dist_traveled` will start at 0.0; but it's safer to never make that assumption. If you want to compute the traveled distance since the start of the trip, subtract the offset for the first stoptime:
 
 ```python
 distance = stop_time.shape_dist_traveled - stop_time.trip.stop_times[0].shape_dist_traveled
@@ -78,11 +78,16 @@ distance = stop_time.shape_dist_traveled - stop_time.trip.stop_times[0].shape_di
 
 All `stop_times.stop_sequence` are re-numbered from 0 using a consecutive index (0, 1, 2, 3...). The number of stop times for a trip is always equals to the last stop sequence + 1.
 
-This allow for simpler queries for hops. For example all hops between two stops (`... WHERE sta.stop_sequence = stb.stop_sequence + 1`) or the number of stops between two stop_times (`... stb.stop_sequence - sta.stop_sequence`). Another example is selecting trip hop count (`SELECT trip.trip_id, MAX(stop_times.stop_sequence)+1 ...`), altough the latter can also be done using a simple SQL `COUNT()`.
+This allow for simpler queries for hops. For example:
+
+* all hops between two stops (`... WHERE sta.stop_sequence = stb.stop_sequence + 1`)
+* the number of stops between two stop_times (`... stb.stop_sequence - sta.stop_sequence`)
+* trips passing by stop A **then** stop B (`... stb.stop_sequence > sta.stop_sequence`); although this would also work with a non-consecutive numbering.
+* selecting trip hop count (`SELECT trip.trip_id, MAX(stop_times.stop_sequence)+1 ...`); although it can also be done using a simple SQL `COUNT()`.
 
 ## Expansion of frequencies
 
-All frequencies are expanded to normal trips, and flagged as such with the boolean `frequency_generated`. The `exact_times` flag is backported to the trip ("standard" trips having `exact_times=1`, that is exactly scheduled). Both the initial frequencies and trips are deleted.
+All frequencies are expanded to normal trips, and flagged as such with the Boolean `frequency_generated`. The `exact_times` flag is back-ported to the trip ("standard" trips having `exact_times=1`, that is exactly scheduled). Both the initial frequencies and trips are deleted.
 
 The ID for frequency-expanded trips is constructed by appending the trip departure time to the original trip ID, such as `trip42@8:30:00`, `trip42@8:40:00`, etc... This assume frequency-expanded trips **do not overlap** for the same original trip. (Note: this should be true according to the GTFS specifications, but may be wrong if two frequency rows associated to the same trip overlaps.)
 
