@@ -1,0 +1,10 @@
+Gtfslib is a python library for reading and processing planned public transport offer data in the GTFS format, designed for computing various indicators based on schedules and lines.
+
+The French minister of transport [Agency for Ticketing and Multimodal Information - AFIMB](http://www.developpement-durable.gouv.fr/Reutilisation-des-donnees.html) is responsible for monitoring the national transport and mobility open data policy, which is [in the French law since August 2015][inscrite dans la loi](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=JORFARTI000030978647&cidTexte=LEGITEXT000030981713&categorieLien=id), and supports the data opening movement that should follow in 2016 and beyond.
+
+The most used format for open data Public Transport open data publication is [GTFS](https://developers.google.com/transit/gtfs/?hl=fr).
+The most commonly used language for transport and territorial analyses studies (at least in France) is arguably [the Python language](https://www.python.org/).
+
+With the goal of fostering a community of transport data reusers and open source tools contributors in mind, the AFIMB awarded in december 2015 a contract for the provision of an open source python library which would enable to ease reuse of GTFS data for producing indicators and analysing the Public Transport offer. The library should be designed so as to be extensible by third parties.
+
+[CEREMA](http://www.territoires-ville.cerema.fr/information-multimodale-r213.html) assure le suivi technique des développements. The contract has been awarded to [MECATRAN](www.mecatran.com) and the developement is supervised by CEREMA (http://www.developpement-durable.gouv.fr/-Agence-francaise-pour-l-). The first version of the library has been published in March 2015 under [GPLV3 license](https://github.com/afimb/gtfslib-python/blob/master/LICENSE).
