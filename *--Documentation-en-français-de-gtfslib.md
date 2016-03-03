@@ -53,10 +53,8 @@ par exemple dans [la liste maintenue par l'annuaire PASSIM du CEREMA](http://pet
 ```
 $ gtfsdbloader test.sqlite load=data/tatro.zip id='tatro'
 ```
-Tu peux ensuite aller dans python et tester l'API https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial
-Tu peux aussi tester le code qui implémente la règle pour vérifier si une ligne est urbaine ou interurbaine ; il a été récrit sous forme de "plug-in" qui permettrait d'ajouter d'autres programmes de calculs d'indicateurs.
-Pour avoir la liste des plugins
-On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ces données. La commande `gtfsrun -l` affiche la liste des plug-ins disponibles.
+
+1. On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ces données. La commande `gtfsrun -l` affiche la liste des plug-ins disponibles.
 - Le plug-in DemoPlugin est juste un exemple qui montre le principe:
 `gtfsrun test.sqlite DemoPlugin --printtrips`
 
@@ -65,6 +63,17 @@ On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ce
 
 - Pour afficher le nombre de courses dans une journée, par itinéraire, pour un jour donné:
 `gtfsrun db.sqlite TripsPerDay --filter="(CalendarDate.date>='2013-12-19')" --byroute`
+
+2. On peut aussi bien sûr utiliser l'API python:
+```
+from gtfslib.dao import Dao
+dao = Dao("test.sqlite")
+for stop in dao.stops():
+    print(stop.stop_name)
+for route in dao.routes(fltr=Route.route_type == Route.TYPE_BUS):
+    print("%s: %d trips" % (route.long_name, len(route.trips)))
+```
+Pour plus d'exemples et d'explications, [consultez le wiki (en anglais)](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial).
 
 # Contribuer
 Cette librairie est open source, les contributions sont les bienvenues, que ce soit pour faire remonter [des problèmes ou des propositions](https://github.com/afimb/gtfslib-python/issues), ou [des corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
