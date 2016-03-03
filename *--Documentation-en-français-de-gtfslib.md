@@ -48,13 +48,17 @@ De même pour git, le cas échéant.
 L'utilisation est décrite [dans le README](https://github.com/afimb/gtfslib-python/blob/master/README.md) et [plus en détail dans le wiki](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial) .
 
 Une fois installée, la librairie peut être utilisée soit via l'API python, soit en ligne de commande (chargement de données, "plug-ins" de calculs d'indicateurs.
+
+### chargement de données
 La première chose à faire est de récupérer des données GTFS,
 par exemple dans [la liste maintenue par l'annuaire PASSIM du CEREMA](http://petitpois.passim.info/poi/search?q=gtfs), puis de les charger en base.
 ```
+$ gtfsdbloader -h
 $ gtfsdbloader test.sqlite load=data/tatro.zip id='tatro'
 ```
 
-1. On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ces données. La commande `gtfsrun -l` affiche la liste des plug-ins disponibles.
+### plug-in
+On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ces données. La commande `gtfsrun -l` affiche la liste des plug-ins disponibles.
 - Le plug-in DemoPlugin est juste un exemple qui montre le principe:
 `gtfsrun test.sqlite DemoPlugin --printtrips`
 
@@ -64,7 +68,8 @@ $ gtfsdbloader test.sqlite load=data/tatro.zip id='tatro'
 - Pour afficher le nombre de courses dans une journée, par itinéraire, pour un jour donné:
 `gtfsrun db.sqlite TripsPerDay --filter="(CalendarDate.date>='2013-12-19')" --byroute`
 
-2. On peut aussi bien sûr utiliser l'API python:
+### API
+On peut aussi bien sûr utiliser l'API python:
 ```
 from gtfslib.dao import Dao
 dao = Dao("test.sqlite")
