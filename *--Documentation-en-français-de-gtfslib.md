@@ -51,5 +51,5 @@ L'utilisation est décrite [dans le README](https://github.com/afimb/gtfslib-pyt
 
 # Contribuer
 Cette librairie est open source, les contributions sont les bienvenues, que ce soit pour faire remonter [des problèmes ou des propositions](https://github.com/afimb/gtfslib-python/issues), ou [des corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
-N'hésitez pas à nous contacter pour toute question.
+N'hésitez pas à nous contacter pour toute question [d'utilisation basique](https://github.com/PatGendre/) ou [plus technique](https://github.com/laurentg/).
 
