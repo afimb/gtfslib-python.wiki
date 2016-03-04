@@ -34,6 +34,24 @@ Note: A point-like object is anything having a `lat()` and `lon()` methods.
 
 For more information, see the code.
 
-## TODO
+## Customizing the heuristic
 
-The spatial clusterizer do not take into account parent-substop relationship, or transfers. It may be a nice addition to add this to the relation computation on top of spatial distance.
+You can customize the heuristic to determine if two stops should belong to the same cluster, by passing a `comparator` parameter to the `clusterize()` method:
+
+```python
+def in_same_cluster(d, d0, stop1, stop2):
+    # Apply a penalty if the stops do not have the same name
+    if stop1.stop_name == stop2.stop_name:
+        return True
+    return d < d0 / 2.0
+
+sc = SpatialClusterizer(500) # 500 meters
+sc.add_points(dao.stops())
+sc.clusterize(comparator=in_same_cluster)
+```
+
+A helper factory method `make_comparator()` give you the opportunity to build the most common comparator (forcing the same name and/or adding a penalty if stops do not belong to the same station):
+
+```python
+sc.clusterize(comparator=sc.make_comparator(same_name=True, different_station_penalty=0.3))
+```
