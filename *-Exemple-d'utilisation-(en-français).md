@@ -26,7 +26,7 @@ Feed 'tag': import done.
 Pour visualiser les données en base, vous pouvez utiliser la ligne de commande sqlite ou un logiciel comme [SqLite DataBase Browser](http://sqlitebrowser.org/), qui fonctionne sur tous les systèmes.
 
 Les fonctions d'accès aux données permettent de manipuler les données "métier" du TC : itinéraires (routes), courses (trips), arrêts (stops), calendriers, etc.
-Pour reprendre [les exemples du tutoriel wiki](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial) - à noter qu'on n'utiliser pas ici virtualenv mais qu'il faudrait, selon l'installation effectuée - :
+Pour reprendre [les exemples du tutoriel wiki](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial) - à noter qu'on n'utiliser pas ici virtualenv mais cela peut êtr nécessaire selon l'installation effectuée - :
 ```
 $python
 >>>from gtfslib.dao import Dao
