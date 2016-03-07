@@ -41,6 +41,23 @@ $python
 <Stop(id=tag/GENURIAGE, {u'stop_lat': 45.14395, u'wheelchair_boarding': 0, u'stop_lon': 5.82915, u'feed_id': u'tag', u'stop_id': u'GENURIAGE', u'stop_name': u"SAINT-MARTIN-D'URIAGE, URIAGE GARE", u'location_type': 1})>
 <Stop(id=tag/4211, {u'stop_lat': 45.14399, u'wheelchair_boarding': 0, u'parent_station_id': u'GENURIAGE', u'location_type': 0, u'feed_id': u'tag', u'stop_id': u'4211', u'stop_name': u"SAINT-MARTIN-D'URIAGE, URIAGE GARE", u'stop_lon': 5.82949})>
 <Stop(id=tag/4212, {u'stop_lat': 45.14395, u'wheelchair_boarding': 0, u'parent_station_id': u'GENURIAGE', u'location_type': 0, u'feed_id': u'tag', u'stop_id': u'4212', u'stop_name': u"SAINT-MARTIN-D'URIAGE, URIAGE GARE", u'stop_lon': 5.82915})>
+>>>LA=dao.routes(fltr=Route.route_id == "11")[0]
+>>>t=LA.trips
+# sélection de la ligne A et des courses de cette ligne
+>>>from gtfsplugins import decret_2015_1610
+# vérification que la ligne A est bien du transport urbain au sens du décret de décembre 2015
+>>>decret_2015_1610.decret_2015_1610(t)
+Calcul decret 2015 1610 sur 663 voyages.
+Calcul de l'espacement moyen des arrêts...
+L'espacement moyen entre arrêt du réseau est de 379.44 mètres (max 500m).
+Calcul du jour ayant la fréquence en voyage la plus élevée...
+Le jour ayant le nombre de voyage le plus élevé est le 2016-01-04, avec 176 voyages.
+Calcul des fréquences sur la plage horaire 8h - 19h...
+La fréquence minimale est de 6.50 voyages/heure, entre 18:59:00 et 19:59:00.
+La fréquence maximale est de 12.32 voyages/heure, entre 16:52:00 et 17:52:00.
+Le ratio entre fréquence max et min est de 1.895 (max 2.5).
+Ce service est URBAIN au sens du décret n° 2015-1610.
+Out: True
 ```
 On peut bien sûr, au-delà de ces quelques lignes, utiliser la librairie pour développer tout ce qu'on veut en Python...
 
