@@ -43,7 +43,7 @@ $python
 <Stop(id=tag/4212, {u'stop_lat': 45.14395, u'wheelchair_boarding': 0, u'parent_station_id': u'GENURIAGE', u'location_type': 0, u'feed_id': u'tag', u'stop_id': u'4212', u'stop_name': u"SAINT-MARTIN-D'URIAGE, URIAGE GARE", u'stop_lon': 5.82915})>
 >>>LA=dao.routes(fltr=Route.route_id == "11")[0]
 >>>t=LA.trips
-# sélection de la ligne A et des courses de cette ligne
+# sélection de la ligne 11 et des courses de cette ligne
 >>>from gtfsplugins import decret_2015_1610
 # vérification que la ligne A est bien du transport urbain au sens du décret de décembre 2015
 >>>decret_2015_1610.decret_2015_1610(t)
@@ -75,4 +75,18 @@ TripsPerDay:
 ...
 ShapefileExport:
 ...
+
+$ gtfsrun tag.sqlite Decret_2015_1610 --filter="Route.route_id=='A'"
+Chargement des données...
+Calcul decret 2015 1610 sur 1968 voyages.
+Calcul de l'espacement moyen des arrêts...
+L'espacement moyen entre arrêt du réseau est de 455.38 mètres (max 500m).
+Calcul du jour ayant la fréquence en voyage la plus élevée...
+Le jour ayant le nombre de voyage le plus élevé est le 2016-01-04, avec 499 voyages.
+Calcul des fréquences sur la plage horaire 8h - 19h...
+La fréquence minimale est de 22.03 voyages/heure, entre 18:59:00 et 19:59:00.
+La fréquence maximale est de 24.87 voyages/heure, entre 15:20:00 et 16:20:00.
+Le ratio entre fréquence max et min est de 1.129 (max 2.5).
+Ce service est URBAIN au sens du décret n° 2015-1610.
+# la ligne A de Grenoble est bien du transport urbain!
 ```
