@@ -12,7 +12,7 @@ L’AFIMB souhaite favoriser l’émergence d’une communauté d’acteurs cont
 
 # Vue d'ensemble
 
-La solution s’appuie sur la base [sqlite](https://www.sqlite.org/) (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql. L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture).
+La solution s’appuie sur la base [sqlite](https://www.sqlite.org/) (dans un fichier .sqlite, ou en mémoire), mais fonctionne aussi avec postgresql. L'architecture d'ensemble est [visible dans ce schéma](https://github.com/afimb/gtfslib-python/wiki/Architecture). ![Architecture de gtfslib](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/architecture.png)
 
 1. la fonction première est celle de chargement de données GTFS en base: elle fait correspondre les données des fichiers GTFS avec [un modèle appelé GTFS'](https://github.com/afimb/gtfslib-python/wiki/Internal-model---GTFS') , qui normalise le format afin d’uniformiser et de simplifier les requêtes ;
 2. des fonctions d'accès aux données (DAO) via des objets métier alignés sur le modèle GTFS' ; l'accès aux données peut se faire en filtrant en fonction de l'arrêt, de la date, etc. ; si besoin, il reste possible de faire des requêtes complexes directement en SQL via la DAO ;
