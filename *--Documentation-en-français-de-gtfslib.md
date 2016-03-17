@@ -72,8 +72,8 @@ On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ce
 L'option "--skip_shape_dist" ne fait que le supprimer à l'export (pour éviter d'avoir des conflits avec les shapes du GTFS initial si il y en avait). La méthode de calcul du shape_dist_traveled des stops_times GTFS' dépend des cas de figure (mais dans tous les cas l'interpolation des temps se base sur une simple interpolation linéaire de la distance):
   1. pas de shapes dans le fichier importé: distance à vol d'oiseau entre arrêts
   2. avec shapes:
-    2a. sans shape_dist_traveled: on calcule le shape_dist_traveled en déterminant la position projetée sur la shape selon la position des arrêts (avec possibilité d'erreur si forme très compliquée avec des boucles...)
-    2b. avec shape_dist_traveled: on renormalise simplement la valeur existante en mètres.
+    Sans shape_dist_traveled: on calcule le shape_dist_traveled en déterminant la position projetée sur la shape selon la position des arrêts (avec possibilité d'erreur si forme très compliquée avec des boucles...)
+    Avec shape_dist_traveled: on renormalise simplement la valeur existante en mètres.
 `gtfsrun stan.sqlite GtfsExport`
 
 ### API
