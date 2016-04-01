@@ -88,6 +88,10 @@ for route in dao.routes(fltr=Route.route_type == Route.TYPE_BUS):
 ```
 Pour plus d'exemples et d'explications, [consultez le wiki (en anglais)](https://github.com/afimb/gtfslib-python/wiki/API-usage-tutorial).
 
+### regroupement des arrêts
+Les données GTFS ne sont pas forcément regroupées dans des zones d'arrêt (_stations_), ou quand elles le sont, le regroupement est parfois incomplet ou pas pertinent selon les analyses que l'on souhaite effectuer.
+Gtfslib propose un [mécanisme de regroupement (clustering), décrit en détail dans le wiki en anglais](https://github.com/afimb/gtfslib-python/wiki/Stop-clustering).
+
 # Contribuer
 Cette librairie est open source, les contributions sont les bienvenues, que ce soit pour faire remonter [des problèmes ou des propositions](https://github.com/afimb/gtfslib-python/issues), ou [des corrections](https://github.com/afimb/gtfslib-python/pulls), merci.
 N'hésitez pas à nous contacter pour toute question [d'utilisation basique](https://github.com/PatGendre/) ou [plus technique](https://github.com/laurentg/).
