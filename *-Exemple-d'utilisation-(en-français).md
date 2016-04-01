@@ -130,3 +130,27 @@ Processed 9881 trips
 ```
 L'export du nombre de courses par jour et par lignes (sens A et R confondus) permet de produire ce genre de graphiques, comparant la fréquence selon le jour de la semaine (le 22 est un lundi) et la ligne: 
 ![Nombre de passages TAG par ligne et par jour de semaine](http://mim.cete-aix.fr/imgarea/freqj-tag.png)
+
+On peut également calculer d'autres indicateurs assez facilement. Par exemple si on veut le nombre de lignes passant par chaque arrêt, voici une manière (simpliste) de procéder.
+
+```
+>>> from gtfslib.dao import Dao
+>>> dao = Dao("tag.sqlite")
+>>> linesbystop={}
+>>> for trip in dao.trips():
+...   r=trip.route_id
+...   for stop_time in trip.stop_times:
+...     s=stop_time.stop_id
+...     if s not in linesbystop:
+...       linesbystop[s]=[r]
+...       continue
+...     if r not in linesbystop[s]:
+...       linesbystop[s].append(r)
+
+>>> f=open('sl.csv','w')
+>>> f.write('stopid,nblignes\n')
+>>> for s in linesbystop.keys():
+...   f.write(s+','+ str(len(linesbystop[s]))+ '\n')
+>>> f.close()
+```
+Il suffit ensuite de fusionner le fichier CSV obtenu avec le fichier stops.txt pour créer une couche affichable des arrêts indiquant le nombre de lignes passant par chaque arrêt. Pour être plus pertinent, il faudrait sans doute regrouper les arrêts.
