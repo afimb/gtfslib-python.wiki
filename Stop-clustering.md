@@ -32,6 +32,8 @@ There are various methods on the `SpatialClusterizer` class:
 
 Note: A point-like object is anything having a `lat()` and `lon()` methods.
 
+Clusters are stored in memory, not in the database along with the loaded GTFS data.
+
 For more information, see the code.
 
 ## Customizing the heuristic
