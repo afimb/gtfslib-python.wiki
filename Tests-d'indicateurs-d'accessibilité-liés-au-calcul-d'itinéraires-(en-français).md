@@ -9,7 +9,7 @@ Trois logiciels libres de recherche d'itinéraires sont a priori candidats pour
 
 Sur le principe, une API python bien conçue vers chacun de ces logiciels permettrait son utilisation conjointe avec gtfslib.
 
-otp-client-lib
+# otp-client-lib
 Pour des raisons de simplicité, un premier développement a été effectué par Mecatran, permettant d'appeler OpenTripPlanner (OTP) depuis python: https://github.com/mecatran/otp-client-lib
 
 Une telle solution n'est pas conçue pour lancer des millions de calcul (l'API REST a un temps de réponse de 100 ms environ), mais peut être utilisée pour produire par exemple un tableau des temps de parcours entre une liste d'arrêts. 
