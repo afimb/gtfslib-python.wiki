@@ -128,10 +128,10 @@ Processing trips...
 9000 trips...
 Processed 9881 trips
 ```
-L'export du nombre de courses par jour et par lignes (sens A et R confondus) permet de produire ce genre de graphiques, comparant la fréquence selon le jour de la semaine (le 22 est un lundi) et la ligne: 
+L'export du **nombre de courses par jour et par lignes** (sens A et R confondus) permet de produire ce genre de graphiques, comparant la fréquence selon le jour de la semaine (le 22 est un lundi) et la ligne: 
 ![Nombre de passages TAG par ligne et par jour de semaine](http://mim.cete-aix.fr/imgarea/freqj-tag.png)
 
-On peut également calculer d'autres indicateurs assez facilement. Par exemple si on veut le nombre de lignes passant par chaque arrêt, voici une manière (simpliste) de procéder.
+On peut également calculer d'autres indicateurs assez facilement. Par exemple si on veut le **nombre de lignes passant par chaque arrêt**, voici une manière (simpliste) de procéder.
 
 ```
 >>> from gtfslib.dao import Dao
