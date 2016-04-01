@@ -60,4 +60,4 @@ A helper factory method `make_comparator()` give you the opportunity to build th
 sc.clusterize(comparator=sc.make_comparator(same_name=True, different_station_penalty=0.3))
 ```
 
-This example will group stops in the same cluster when closer than 500 meters if they have the same name, and if not, only if they are closer than 150 meters.
+This example will group stops in the same cluster 1) if they have the same name, and 2) when closer than 500 meters if they belong to the same station, or if not, if they are closer than 150 meters (500 * 0.3).
