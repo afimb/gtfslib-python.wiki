@@ -93,7 +93,7 @@ The ID for frequency-expanded trips is constructed by appending the trip departu
 
 ![Frequencies diagram](https://raw.githubusercontent.com/afimb/gtfslib-python/master/doc/frequencies.png)
 
-## Proposal: expansion of transfers
+## Proposal (not implemented) : expansion of transfers
 
 In GTFS, a transfer that is defined for a station will apply, if not redefined, to all the station stops. A proposal to GTFS' is to expand any station transfer to sub-stops, if a transfer is not already redefined for the stops.
 
