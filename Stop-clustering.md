@@ -52,8 +52,12 @@ sc.add_points(dao.stops())
 sc.clusterize(comparator=in_same_cluster)
 ```
 
+This example will group stops in the same cluster when closer than 500 meters if they have the same name, and if not, only if they are closer than 250 meters.
+
 A helper factory method `make_comparator()` give you the opportunity to build the most common comparator (forcing the same name and/or adding a penalty if stops do not belong to the same station):
 
 ```python
 sc.clusterize(comparator=sc.make_comparator(same_name=True, different_station_penalty=0.3))
 ```
+
+This example will group stops in the same cluster when closer than 500 meters if they have the same name, and if not, only if they are closer than 150 meters.
