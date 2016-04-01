@@ -68,7 +68,7 @@ On peut ensuite utiliser un plug-in pour calculer des indicateurs relatifs à ce
 - Pour afficher le nombre de courses dans une journée, par itinéraire, pour un jour donné:
 `gtfsrun db.sqlite TripsPerDay --filter="(CalendarDate.date>='2013-12-19')" --byroute`
 
-- L'idée du plug-in GtfsExport est de pouvoir exporter les données GTFS au format GTFS' normalisé. Il ne fonctionne pour l'instant que pour exporter le fichier stop_times.txt avec des valeurs interpolées lorsqu'elles étaient manquantes dans le fichier initial (ce qui est autorisé par GTFS). Les temps sont toujours interpolés selon le shape_dist_traveled.
+- L'idée du plug-in GtfsExport est de pouvoir exporter les données GTFS au format GTFS' normalisé. _Il ne fonctionne pour l'instant que pour exporter le fichier stop_times.txt avec des valeurs interpolées_ lorsqu'elles étaient manquantes dans le fichier initial (ce qui est autorisé par GTFS). Les temps sont toujours interpolés selon le shape_dist_traveled.
 L'option "--skip_shape_dist" ne fait que le supprimer à l'export (pour éviter d'avoir des conflits avec les shapes du GTFS initial si il y en avait). La méthode de calcul du shape_dist_traveled des stops_times GTFS' dépend des cas de figure (mais dans tous les cas l'interpolation des temps se base sur une simple interpolation linéaire de la distance):
   1. pas de shapes dans le fichier importé: distance à vol d'oiseau entre arrêts
   2. avec shapes:
