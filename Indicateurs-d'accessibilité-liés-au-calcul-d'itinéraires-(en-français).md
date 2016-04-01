@@ -23,4 +23,4 @@ correspondances, temps de marche, etc.
 
 
 # Perspectives
-Mecatran va étudier ce qu'il est possible de faire avec [R5](https://github.com/conveyal/r5), la nouvelle des concepteurs d'OpenTripPlanner, dont les performances sont prometteuses, et qui pourrait bien devenir le futur moteur d'OTP.
+Mecatran va étudier ce qu'il est possible de faire avec [R5](https://github.com/conveyal/r5), la nouvelle mouture d'un moteur de calcul de plus courts chemins des concepteurs d'OpenTripPlanner, dont les performances sont prometteuses, et qui pourrait bien devenir le futur moteur d'OTP.
