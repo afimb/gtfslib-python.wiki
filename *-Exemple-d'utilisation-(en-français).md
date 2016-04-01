@@ -154,3 +154,5 @@ On peut également calculer d'autres indicateurs assez facilement. Par exemple s
 >>> f.close()
 ```
 Il suffit ensuite de fusionner le fichier CSV obtenu avec le fichier stops.txt pour créer une couche affichable des arrêts indiquant le nombre de lignes passant par chaque arrêt. Pour être plus pertinent, il faudrait sans doute regrouper les arrêts.
+
+![Nombre de lignes TAG passant par un arrêt](http://mim.cete-aix.fr/imgarea/nblignespararret.png)
