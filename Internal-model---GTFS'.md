@@ -3,7 +3,7 @@
 The internal model used, GTFS', is close to GTFS but simplified / normalized / expanded for ease of use.
 
 The Export plug-in re-exports the data according to the GTFS' model, for example:
-'''$ gtfsrun tatrobus.sqlite GtfsExport --bundle=tatrobus.zip'''
+`$ gtfsrun tatrobus.sqlite GtfsExport --bundle=tatrobus.zip`
 
 ## Calendar
  
